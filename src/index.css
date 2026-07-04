@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@100..900&display=swap');
+
+:root {
+  --color-background: #e8f0ef;
+  --color-sidebar: transparent;
+  --color-panel: rgba(255,255,255,0.3);
+  --color-border: rgba(255,255,255,0.5);
+  --color-primary: #1a2332;
+  --color-secondary: #64748b;
+  --color-muted: #94a3b8;
+  --color-accent: #0091ff;
+  --color-headings: #1e293b;
+  --color-card: rgba(255,255,255,0.35);
+  --bg-image: url('/body.jpg');
+
+  /* Dynamic theme variables */
+  --theme-slate-300: #cbd5e1;
+  --theme-slate-400: #94a3b8;
+  --theme-slate-500: #64748b;
+  --theme-slate-600: #475569;
+  --theme-slate-700: #334155;
+  --theme-slate-800: #1e293b;
+  --theme-slate-900: #0f172a;
+  --theme-white: #ffffff;
+}
+
+.dark {
+  --color-background: #0f172a;
+  --color-sidebar: transparent;
+  --color-panel: rgba(15, 23, 42, 0.4);
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-primary: #f8fafc;
+  --color-secondary: #94a3b8;
+  --color-muted: #64748b;
+  --color-accent: #3b82f6;
+  --color-headings: #f1f5f9;
+  --color-card: rgba(30, 41, 59, 0.5);
+  --bg-image: url('/body-dark.png');
+
+  /* Inverted slate colors for dark mode */
+  --theme-slate-300: #475569;
+  --theme-slate-400: #64748b;
+  --theme-slate-500: #94a3b8;
+  --theme-slate-600: #cbd5e1;
+  --theme-slate-700: #e2e8f0;
+  --theme-slate-800: #f1f5f9;
+  --theme-slate-900: #f8fafc;
+  --theme-white: #1e293b; /* Turn white panels/hovers into dark slate */
+}
+
+@theme {
+  --color-slate-300: var(--theme-slate-300);
+  --color-slate-400: var(--theme-slate-400);
+  --color-slate-500: var(--theme-slate-500);
+  --color-slate-600: var(--theme-slate-600);
+  --color-slate-700: var(--theme-slate-700);
+  --color-slate-800: var(--theme-slate-800);
+  --color-slate-900: var(--theme-slate-900);
+  --color-white: var(--theme-white);
+
+  --color-background: var(--color-background);
+  --color-sidebar: var(--color-sidebar);
+  --color-panel: var(--color-panel);
+  --color-border: var(--color-border);
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-muted: var(--color-muted);
+  --color-accent: var(--color-accent);
+  --color-headings: var(--color-headings);
+  --color-card: var(--color-card);
+  --font-sans: "Roboto Condensed", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-primary font-sans antialiased overflow-hidden;
+    font-family: 'Roboto Condensed', sans-serif;
+    background-image: var(--bg-image);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+}
+
+/* Hidden scrollbar utility */
+.hidden-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hidden-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.15);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0,0,0,0.25);
+}
